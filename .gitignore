@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+shots/
+.venv/
+.DS_Store
+
+# Local only: briefs, archived v1, tooling and audit output
+CLAUDE.md
+PROMPT.md
+PROMPT-v2.md
+_v1/
+.claude/
+.taste-skill/
+novabyte-audit/
+*-audit/
+claude-web-skills.zip

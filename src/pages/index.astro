@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { site, categories, ticker, steps } from '../data/site';
+import { organization, website, professionalService } from '../data/schema';
+const arrow = '<svg class="arw" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const check = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base
+  title="NovaBYTE: custom software development in Mauritius"
+  description="NovaBYTE builds custom software from scratch: web and mobile apps, ERP, dashboards, AI agents and integrations. Mauritius-based, serving clients worldwide."
+  jsonLd={[organization, professionalService, website]}
+>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">Whatever your business needs, we build&nbsp;it.</h1>
+        <p class="hero__type">
+          <span class="sr-only">Web apps, iOS and Android apps, ERP, dashboards, AI agents, integrations and websites, each built to order.</span>
+          <span aria-hidden="true">Your <span class="type__word">ordering app</span><span class="type__caret"></span></span>
+        </p>
+        <p class="hero__lead">Custom software, written from scratch around how your company works and delivered under your own&nbsp;brand.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary magnetic" href="/contact/">Start a project</a>
+          <a class="btn btn--ghost magnetic" href={site.whatsapp} rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+      <div class="hero__stage" aria-hidden="true"></div>
+      <p class="hero__meta">Based in Mauritius. Building for clients worldwide.</p>
+      <div class="hero__steps" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+  <section class="section build" id="build" aria-labelledby="build-h">
+    <div class="sec-head">
+      <h2 id="build-h" class="h2" data-split>What we build</h2>
+      <p class="lead">If your business runs on it, we can build it. A few of the things we make, grouped the way clients usually ask for them.</p>
+    </div>
+    <div class="groups">
+      {categories.map((c) => (
+        <article class="group">
+          <h3><a href={`/services/${c.slug}/`}>{c.name}<Fragment set:html={arrow} /></a></h3>
+          <p>{c.line}</p>
+          <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+          <p class="group__more">and whatever else you need</p>
+        </article>
+      ))}
+    </div>
+    <div class="ticker" data-ticker>
+      <div class="ticker__track" aria-hidden="true">
+        {[0, 1].map(() => (
+          <div class="ticker__set">{ticker.map((w) => <span>{w}</span>)}</div>
+        ))}
+      </div>
+      <button class="ticker__pause" type="button" aria-pressed="false"><span class="sr-only">Pause the moving list</span><i></i></button>
+    </div>
+  </section>
+
+  <section class="section process" id="process" aria-labelledby="process-h">
+    <div class="process__in">
+      <div class="process__head">
+        <h2 id="process-h" class="h2" data-split>How we work</h2>
+        <p class="lead">Four steps, the same on every project, whatever we build.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((st, i) => (
+          <li class:list={['step', { 'is-on': i === 0 }]}>
+            <div class="step__head">
+              <span class="step__bar" aria-hidden="true"><i></i></span>
+              <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{st.name}</h3>
+            </div>
+            <div class="step__body">
+              <div class="art" aria-hidden="true">
+                {i === 0 && (
+                  <div class="art__card">
+                    <p class="art__label">Notes from the first visit</p>
+                    <ul class="art__notes">
+                      <li>Orders arrive by WhatsApp, phone and email</li>
+                      <li>Stock is kept in two spreadsheets</li>
+                      <li>Invoices are typed again for the accountant</li>
+                      <li class="is-key">One system for orders, stock and invoices</li>
+                    </ul>
+                  </div>
+                )}
+                {i === 1 && (
+                  <div class="art__card art__wire">
+                    <p class="art__label">Order screen, second draft</p>
+                    <div class="wire">
+                      <div class="wire__side"><i></i><i></i><i></i><i></i></div>
+                      <div class="wire__main">
+                        <div class="wire__row"><i></i><i></i><i></i></div>
+                        <div class="wire__table"><i></i><i></i><i></i><i></i></div>
+                        <div class="wire__btn"></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {i === 2 && (
+                  <div class="art__card">
+                    <p class="art__label">Round three, ready to try</p>
+                    <ul class="art__list">
+                      <li><Fragment set:html={check} />Order form</li>
+                      <li><Fragment set:html={check} />Stock updates itself</li>
+                      <li><Fragment set:html={check} />Invoices sent to the accountant</li>
+                      <li class="is-next">Next round: delivery notes</li>
+                    </ul>
+                  </div>
+                )}
+                {i === 3 && (
+                  <div class="art__card">
+                    <p class="art__label"><span class="art__live"></span>Live</p>
+                    <ul class="art__list">
+                      <li><Fragment set:html={check} />Old records moved across</li>
+                      <li><Fragment set:html={check} />Team trained on site</li>
+                      <li><Fragment set:html={check} />Your name and logo throughout</li>
+                      <li class="is-next">Questions go to {site.email.support}</li>
+                    </ul>
+                  </div>
+                )}
+              </div>
+              <p class="step__text">{st.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section work" id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h" class="h2" data-split>Selected work</h2>
+      <p class="lead">Case studies are being written up. Until then, ask us and we will walk you through projects like yours.</p>
+    </div>
+    <div class="cards">
+      {['Mobile app', 'Business system', 'AI & automation'].map((k) => (
+        <article class="card">
+          <div class="card__visual" aria-hidden="true"></div>
+          <h3>{k}</h3>
+          <p>Case study in preparation</p>
+        </article>
+      ))}
+    </div>
+    <a class="btn btn--ghost magnetic work__ask" href={`mailto:${site.email.sales}?subject=Examples%20of%20your%20work`}>Ask for examples</a>
+  </section>
+
+  <Cta />
+</Base>
+
+<script>
+  import '../scripts/hero/index';
+  import '../scripts/home';
+</script>

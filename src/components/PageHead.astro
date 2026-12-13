@@ -1,0 +1,16 @@
+---
+import Crumbs from './Crumbs.astro';
+interface Props { trail: { name: string; path: string }[]; h1: string; answer: string; shape?: number | 'cycle' }
+const { trail, h1, answer, shape } = Astro.props;
+---
+<section class:list={['phead', { 'phead--stage': shape !== undefined }]} aria-labelledby="page-h">
+  <Crumbs trail={trail} />
+  <div class="phead__grid">
+    <div class="phead__copy">
+      <h1 id="page-h" class="phead__title" data-split>{h1}</h1>
+      <p class="phead__answer">{answer}</p>
+      <div class="phead__actions"><slot name="actions" /></div>
+    </div>
+    {shape !== undefined && <div class="phead__stage" data-shape={String(shape)} aria-hidden="true"></div>}
+  </div>
+</section>

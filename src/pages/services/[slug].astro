@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import StepsRow from '../../components/StepsRow.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { site } from '../../data/site';
+import { services, type Service } from '../../data/services';
+import { organization, serviceLd, faqPage, breadcrumbs, webPage } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const trail = [{ name: 'Home', path: '/' }, { name: 'What we build', path: '/services/' }, { name: s.name, path }];
+const examplesTitle: Record<string, string> = {
+  apps: 'Apps we build',
+  'business-systems': 'Systems we build',
+  'ai-automation': 'Work AI can take off your team',
+  web: 'Sites we build',
+};
+const faqTitle: Record<string, string> = {
+  apps: 'Questions about apps',
+  'business-systems': 'Questions about business systems',
+  'ai-automation': 'Questions about AI and automation',
+  web: 'Questions about websites',
+};
+const others = services.filter((o) => o.slug !== s.slug);
+const arrow = '<svg class="arw" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base
+  title={`${s.title} | NovaBYTE`}
+  description={s.description}
+  path={path}
+  jsonLd={[organization, webPage({ path, name: s.title, description: s.description }), serviceLd(s), faqPage(s.faq), breadcrumbs(trail)]}
+>
+  <PageHead trail={trail} h1={s.h1} answer={s.answer} shape={s.shape}>
+    <Fragment slot="actions">
+      <a class="btn btn--primary magnetic" href={`/contact/?type=${s.slug}`}>Start a project</a>
+      <a class="btn btn--ghost magnetic" href={site.whatsapp} rel="noopener">WhatsApp us</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="section examples" aria-labelledby="ex-h">
+    <div class="sec-head">
+      <h2 id="ex-h" class="h2" data-split>{examplesTitle[s.slug]}</h2>
+      <p class="lead">{s.examplesIntro} If what you need is not here, ask: the list is never complete.</p>
+    </div>
+    <div class="examples__grid">
+      {s.examples.map((e) => (
+        <article class="example"><h3>{e.name}</h3><p>{e.text}</p></article>
+      ))}
+    </div>
+  </section>
+
+  <StepsRow />
+  <Faq items={s.faq} title={faqTitle[s.slug]} />
+
+  <section class="section others" aria-labelledby="others-h">
+    <h2 id="others-h" class="others__h">Also from NovaBYTE</h2>
+    <ul class="others__list">
+      {others.map((o) => <li><a href={`/services/${o.slug}/`}>{o.name}<Fragment set:html={arrow} /></a></li>)}
+    </ul>
+  </section>
+
+  <Cta />
+</Base>

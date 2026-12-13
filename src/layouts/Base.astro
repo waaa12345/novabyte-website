@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props { title: string; description: string; path?: string; jsonLd?: object[]; noindex?: boolean; ogImage?: string }
+const { title, description, path = '/', jsonLd = [], noindex = false, ogImage = '/og/novabyte.png' } = Astro.props;
+const og = new URL(ogImage, site.url).href;
+const canonical = new URL(path, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_MU" />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NovaBYTE: whatever your business needs, we build it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+        setTimeout(function () { r.classList.add('revealed'); }, 3000); // never leave the headline hidden
+      })();
+    </script>
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="nav__in">
+        <a class="nav__logo" href="/"><img src={site.logo} width="636" height="162" alt={site.name} /></a>
+        <nav class="nav__links" aria-label="Main">
+          <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <a class="btn btn--primary btn--sm nav__cta magnetic" href="/contact/">Start a project</a>
+        <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="sr-only">Menu</span><i></i><i></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <ul class="menu__links">
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/contact/">Start a project</a></li>
+        </ul>
+      </nav>
+      <div class="menu__contact">
+        <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+        <a href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
+      </div>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer">
+      <div class="footer__in">
+        <div class="footer__brand">
+          <img src={site.logo} width="636" height="162" alt={site.name} loading="lazy" decoding="async" />
+          <p>Custom software, built in Mauritius for businesses anywhere.</p>
+        </div>
+        <nav class="footer__col footer__col--nav" aria-label="Footer">
+          <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </nav>
+        <ul class="footer__col">
+          <li><a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></li>
+          <li><a href={`mailto:${site.email.support}`}>{site.email.support}</a></li>
+          <li><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></li>
+          <li><a href={site.whatsapp} rel="noopener">WhatsApp</a></li>
+        </ul>
+        <p class="footer__fine">© {new Date().getFullYear()} {site.legalName}. Mauritius.</p>
+      </div>
+    </footer>
+
+    <div class="mbar">
+      <a class="btn btn--primary" href={site.whatsapp} rel="noopener">WhatsApp us</a>
+      <a class="btn btn--ghost" href={`tel:${site.phone.e164}`}>Call</a>
+    </div>
+
+    <script>
+      import { startSmoothScroll } from '../scripts/scroll';
+      import { menu, magnetic } from '../scripts/site';
+      import '../scripts/page';
+      startSmoothScroll();
+      menu();
+      magnetic();
+    </script>
+  </body>
+</html>

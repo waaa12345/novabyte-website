@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const [url, w, h, js] = process.argv.slice(2);
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+const page = await browser.newPage();
+page.on('console', m => console.log('console:', m.type(), m.text()));
+page.on('pageerror', e => console.log('pageerror:', e.message));
+await page.setViewport({ width: +w || 1440, height: +h || 900 });
+await page.goto(url, { waitUntil: 'networkidle0' });
+console.log(JSON.stringify(await page.evaluate(js), null, 1));
+await browser.close();

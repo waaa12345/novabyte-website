@@ -1,0 +1,14 @@
+---
+import { steps } from '../data/site';
+---
+<section class="section steps-row" aria-labelledby="steps-h">
+  <div class="sec-head">
+    <h2 id="steps-h" class="h2" data-split>How a project runs</h2>
+    <p class="lead">The same four steps whatever we build. <a class="inline-link" href="/#process">See them in detail</a></p>
+  </div>
+  <ol class="steps-row__list">
+    {steps.map((s, i) => (
+      <li><span class="step__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><p>{s.text}</p></li>
+    ))}
+  </ol>
+</section>

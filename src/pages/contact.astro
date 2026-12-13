@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+import { organization, breadcrumbs, webPage } from '../data/schema';
+
+const path = '/contact/';
+const title = 'Contact NovaBYTE: start a software project';
+const description = 'Start a project with NovaBYTE. Email sales@novabyte.mu, call or WhatsApp +230 5511 2577, or send a short note on how your business works.';
+const trail = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
+const types = [
+  { value: 'apps', label: 'An app' },
+  { value: 'business-systems', label: 'A business system' },
+  { value: 'ai-automation', label: 'AI or automation' },
+  { value: 'web', label: 'A website or shop' },
+  { value: 'not-sure', label: 'Not sure yet' },
+];
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={[organization, webPage({ path, name: title, description, type: 'ContactPage' }), breadcrumbs(trail)]}
+>
+  <PageHead
+    trail={trail}
+    h1="Start a project"
+    answer="Tell us how your business works today and what you need. A few lines is enough: we will reply with questions, then a written scope and a quote."
+  />
+
+  <section class="section contact-page" aria-label="Contact form and details">
+    <form class="form" id="project-form" action={`mailto:${site.email.sales}`} method="post" enctype="text/plain" novalidate>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+          <p class="field__err" id="f-name-err" hidden>Enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-company">Company <span class="opt">(optional)</span></label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" />
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err" />
+          <p class="field__err" id="f-email-err" hidden>Enter an email address like name@company.com.</p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+        </div>
+      </div>
+      <fieldset class="field chips">
+        <legend>What do you need?</legend>
+        <div class="chips__set">
+          {types.map((t, i) => (
+            <label class="chip"><input type="radio" name="type" value={t.value} checked={i === types.length - 1} /><span>{t.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-msg">How does your business work today, and what should the software do?</label>
+        <textarea id="f-msg" name="message" rows="6" required aria-describedby="f-msg-err"></textarea>
+        <p class="field__err" id="f-msg-err" hidden>Write a few lines about what you need.</p>
+      </div>
+      <div class="form__actions">
+        <button class="btn btn--primary magnetic" type="submit" value="email">Send by email</button>
+        <button class="btn btn--ghost magnetic" type="submit" value="whatsapp">Send on WhatsApp</button>
+      </div>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="contact-side" aria-label="Other ways to reach us">
+      <div><span>New projects</span><a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></div>
+      <div><span>Support for existing clients</span><a href={`mailto:${site.email.support}`}>{site.email.support}</a></div>
+      <div><span>Phone</span><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></div>
+      <div><span>WhatsApp</span><a href={site.whatsapp} rel="noopener">Message us</a></div>
+      <div><span>Based in</span><p>Mauritius, working with businesses worldwide</p></div>
+    </aside>
+  </section>
+</Base>
+
+<script>
+  import { site } from '../data/site';
+
+  const form = document.getElementById('project-form') as HTMLFormElement;
+  const status = form.querySelector<HTMLElement>('.form__status')!;
+  const typeLabel = (v: string) => form.querySelector<HTMLElement>(`input[name="type"][value="${v}"] + span`)?.textContent ?? v;
+
+  // Preselect the kind of project when the visitor came from a service page.
+  const pre = new URLSearchParams(location.search).get('type');
+  const preInput = pre ? form.querySelector<HTMLInputElement>(`input[name="type"][value="${CSS.escape(pre)}"]`) : null;
+  if (preInput) preInput.checked = true;
+
+  const fields = [
+    { el: form.elements.namedItem('name') as HTMLInputElement, ok: (v: string) => v.trim().length > 1 },
+    { el: form.elements.namedItem('email') as HTMLInputElement, ok: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { el: form.elements.namedItem('message') as HTMLTextAreaElement, ok: (v: string) => v.trim().length > 5 },
+  ];
+  const check = (f: (typeof fields)[number]) => {
+    const good = f.ok(f.el.value);
+    const err = document.getElementById(`${f.el.id}-err`)!;
+    err.hidden = good;
+    f.el.setAttribute('aria-invalid', String(!good));
+    return good;
+  };
+  fields.forEach((f) => f.el.addEventListener('blur', () => { if (f.el.value) check(f); }));
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = fields.filter((f) => !check(f));
+    if (bad.length) { bad[0].el.focus(); status.textContent = ''; return; }
+    const d = new FormData(form);
+    const get = (k: string) => String(d.get(k) ?? '').trim();
+    const lines = [
+      `Name: ${get('name')}`,
+      get('company') ? `Company: ${get('company')}` : null,
+      `Email: ${get('email')}`,
+      get('phone') ? `Phone: ${get('phone')}` : null,
+      `Looking for: ${typeLabel(get('type'))}`,
+      '',
+      get('message'),
+    ].filter((l): l is string => l !== null);
+    const body = lines.join('\n');
+    const via = (e as SubmitEvent).submitter?.getAttribute('value');
+    if (via === 'whatsapp') {
+      window.open(`${site.whatsapp}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+      status.textContent = 'WhatsApp should now be open with your message ready. Press send there to reach us.';
+    } else {
+      const subject = `New project: ${typeLabel(get('type'))}${get('company') ? ` for ${get('company')}` : ''}`;
+      location.href = `mailto:${site.email.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should now be open with the message ready. Press send there, or write to ${site.email.sales} directly.`;
+    }
+  });
+</script>

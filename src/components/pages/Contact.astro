@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Cta from '../Cta.astro';
+import { site } from '../../data/site';
+import { ui, href, type Lang } from '../../i18n';
+import { organization, breadcrumbs, webPage } from '../../data/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const path = '/contact/';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const copy = {
+  en: {
+    title: 'Contact NovaBYTE: start a software project',
+    description: 'Start a project with NovaBYTE. Email sales@novabyte.mu, call or WhatsApp +230 5511 2577, or send a short note on how your business works.',
+    h1: 'Start a project',
+    answer: 'Tell us how your business works today and what you need. A few lines is enough: we reply with questions, then a written scope and a quote.',
+    name: 'Your name', company: 'Company', email: 'Email', phone: 'Phone', optional: '(optional)',
+    need: 'What do you need?',
+    types: [['apps', 'An app'], ['business-systems', 'A business system'], ['ai-automation', 'AI or automation'], ['web', 'A website or shop'], ['not-sure', 'Not sure yet']],
+    message: 'How does your business work today, and what should the software do?',
+    consent: 'We use these details only to reply to your enquiry.',
+    privacy: 'Privacy notice',
+    send: 'Send message', whatsapp: 'Send on WhatsApp instead',
+    side: [['New projects', 'sales'], ['Support for existing clients', 'support'], ['Phone', 'phone'], ['WhatsApp', 'whatsapp']],
+    message_us: 'Message us', based: 'Based in', basedText: 'Mauritius, working with businesses worldwide',
+    s: {
+      name: 'Enter your name.', email: 'Enter an email address like name@company.com.', message: 'Write a few lines about what you need.',
+      check: 'Check the fields marked in red.', sending: 'Sending your message…',
+      okTitle: 'Thank you. Your message has reached us.', okText: 'We will reply by email to', okAgain: 'Send another message',
+      errTitle: 'Your message could not be sent from here.', errText: 'Nothing you typed is lost: send it on WhatsApp or by email instead.',
+      errWa: 'Send on WhatsApp', errMail: 'Send by email', robot: 'Please complete the check above the button.',
+      waLead: 'Hello NovaBYTE, I would like to start a project.', lName: 'Name', lCompany: 'Company', lEmail: 'Email', lPhone: 'Phone', lType: 'Looking for', subject: 'New project',
+    },
+  },
+  fr: {
+    title: 'Contacter NovaBYTE : démarrer un projet logiciel',
+    description: 'Démarrez un projet avec NovaBYTE. Écrivez à sales@novabyte.mu, appelez ou envoyez un WhatsApp au +230 5511 2577, ou décrivez votre activité.',
+    h1: 'Démarrer un projet',
+    answer: 'Dites-nous comment fonctionne votre entreprise aujourd’hui et ce dont vous avez besoin. Quelques lignes suffisent : nous revenons vers vous avec des questions, puis un cahier des charges et un devis.',
+    name: 'Votre nom', company: 'Entreprise', email: 'E-mail', phone: 'Téléphone', optional: '(facultatif)',
+    need: 'De quoi avez-vous besoin ?',
+    types: [['apps', 'Une application'], ['business-systems', 'Un logiciel de gestion'], ['ai-automation', 'IA ou automatisation'], ['web', 'Un site ou une boutique'], ['not-sure', 'Je ne sais pas encore']],
+    message: 'Comment fonctionne votre entreprise aujourd’hui, et que devrait faire le logiciel ?',
+    consent: 'Nous utilisons ces informations uniquement pour répondre à votre demande.',
+    privacy: 'Politique de confidentialité',
+    send: 'Envoyer le message', whatsapp: 'Envoyer plutôt sur WhatsApp',
+    side: [['Nouveaux projets', 'sales'], ['Support clients', 'support'], ['Téléphone', 'phone'], ['WhatsApp', 'whatsapp']],
+    message_us: 'Nous écrire', based: 'Basée à', basedText: 'Maurice, au service d’entreprises du monde entier',
+    s: {
+      name: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail du type nom@entreprise.com.', message: 'Décrivez en quelques lignes ce dont vous avez besoin.',
+      check: 'Vérifiez les champs signalés en rouge.', sending: 'Envoi de votre message…',
+      okTitle: 'Merci. Votre message nous est bien parvenu.', okText: 'Nous vous répondrons par e-mail à', okAgain: 'Envoyer un autre message',
+      errTitle: 'Votre message n’a pas pu être envoyé d’ici.', errText: 'Rien n’est perdu : envoyez-le plutôt sur WhatsApp ou par e-mail.',
+      errWa: 'Envoyer sur WhatsApp', errMail: 'Envoyer par e-mail', robot: 'Merci de compléter la vérification au-dessus du bouton.',
+      waLead: 'Bonjour NovaBYTE, je souhaite démarrer un projet.', lName: 'Nom', lCompany: 'Entreprise', lEmail: 'E-mail', lPhone: 'Téléphone', lType: 'Besoin', subject: 'Nouveau projet',
+    },
+  },
+}[lang];
+const trail = [{ name: t.home, path: '/' }, { name: copy.h1, path }];
+const contact: Record<string, [string, string]> = {
+  sales: [`mailto:${site.email.sales}`, site.email.sales],
+  support: [`mailto:${site.email.support}`, site.email.support],
+  phone: [`tel:${site.phone.e164}`, site.phone.display],
+  whatsapp: [site.whatsapp, copy.message_us],
+};
+---
+<Base lang={lang} title={copy.title} description={copy.description} path={path} jsonLd={[organization, webPage(lang, { path, name: copy.title, description: copy.description, type: 'ContactPage' }), breadcrumbs(lang, trail)]}>
+  <PageHead lang={lang} trail={trail} h1={copy.h1} answer={copy.answer} />
+
+  <section class="section contact-page" aria-label={copy.h1}>
+    <div class="form-wrap">
+      <form class="form" id="project-form" action="/api/contact" method="post" novalidate data-lang={lang} data-sitekey={turnstileKey ?? ''}>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">{copy.name}</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+            <p class="field__err" id="f-name-err" hidden>{copy.s.name}</p>
+          </div>
+          <div class="field">
+            <label for="f-company">{copy.company} <span class="opt">{copy.optional}</span></label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-email">{copy.email}</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err" />
+            <p class="field__err" id="f-email-err" hidden>{copy.s.email}</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">{copy.phone} <span class="opt">{copy.optional}</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+        <fieldset class="field chips">
+          <legend>{copy.need}</legend>
+          <div class="chips__set">
+            {copy.types.map(([v, l], i) => (
+              <label class="chip"><input type="radio" name="type" value={v} checked={i === copy.types.length - 1} /><span>{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-msg">{copy.message}</label>
+          <textarea id="f-msg" name="message" rows="6" required aria-describedby="f-msg-err"></textarea>
+          <p class="field__err" id="f-msg-err" hidden>{copy.s.message}</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="turnstile" data-turnstile></div>
+        <p class="form__consent">{copy.consent} <a class="inline-link" href={href(lang, '/privacy/')}>{copy.privacy}</a></p>
+        <div class="form__actions">
+          <button class="btn btn--primary magnetic" type="submit" data-send>{copy.send}</button>
+          <button class="btn btn--ghost magnetic" type="button" data-wa>{copy.whatsapp}</button>
+        </div>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="form-done" data-done hidden tabindex="-1">
+        <p class="form-done__h"></p>
+        <p class="form-done__p"></p>
+        <div class="form__actions"></div>
+      </div>
+    </div>
+
+    <aside class="contact-side" aria-label={lang === 'fr' ? 'Autres moyens de nous joindre' : 'Other ways to reach us'}>
+      {copy.side.map(([label, k]) => <div><span>{label}</span><a href={contact[k][0]} rel={k === 'whatsapp' ? 'noopener' : undefined}>{contact[k][1]}</a></div>)}
+      <div><span>{copy.based}</span><p>{copy.basedText}</p></div>
+    </aside>
+    <script type="application/json" id="form-strings" set:html={JSON.stringify({ ...copy.s, types: Object.fromEntries(copy.types), to: site.email.sales, wa: site.whatsapp })} />
+  </section>
+
+  <Cta lang={lang} onContact />
+</Base>
+
+<script>
+  import '../../scripts/contact';
+</script>

@@ -1,11 +1,12 @@
 ---
-interface Props { trail: { name: string; path: string }[] }
-const { trail } = Astro.props;
+import { href, type Lang } from '../i18n';
+interface Props { lang: Lang; trail: { name: string; path: string }[] }
+const { lang, trail } = Astro.props;
 ---
-<nav class="crumbs" aria-label="Breadcrumb">
+<nav class="crumbs" aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}>
   <ol>
     {trail.map((t, i) => (
-      <li>{i < trail.length - 1 ? <a href={t.path}>{t.name}</a> : <span aria-current="page">{t.name}</span>}</li>
+      <li>{i < trail.length - 1 ? <a href={href(lang, t.path)}>{t.name}</a> : <span aria-current="page">{t.name}</span>}</li>
     ))}
   </ol>
 </nav>

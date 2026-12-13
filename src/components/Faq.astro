@@ -1,13 +1,13 @@
 ---
-interface Props { items: { q: string; a: string }[]; title?: string; id?: string }
-const { items, title = 'Questions', id = 'faq' } = Astro.props;
+interface Props { items: { q: string; a: string }[]; title: string; id?: string; open?: boolean }
+const { items, title, id = 'faq', open = true } = Astro.props;
 ---
 <section class="section faq" id={id} aria-labelledby={`${id}-h`}>
   <div class="faq__in">
-    <h2 id={`${id}-h`} class="h2" data-split>{title}</h2>
+    <h2 id={`${id}-h`} class="h2" data-assemble>{title}</h2>
     <div class="faq__list">
       {items.map((f, i) => (
-        <details class="faq__item" open={i === 0}>
+        <details class="faq__item" open={open && i === 0}>
           <summary><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
           <p>{f.a}</p>
         </details>

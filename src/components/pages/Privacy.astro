@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Cta from '../Cta.astro';
+import { site } from '../../data/site';
+import { ui, type Lang } from '../../i18n';
+import { organization, breadcrumbs, webPage } from '../../data/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const path = '/privacy/';
+const mail = `<a class="inline-link" href="mailto:${site.email.sales}">${site.email.sales}</a>`;
+const copy = {
+  en: {
+    title: 'Privacy notice | NovaBYTE',
+    description: 'How NovaBYTE Solutions Ltd collects and uses personal data sent through this website, under the Mauritius Data Protection Act 2017.',
+    h1: 'Privacy notice',
+    answer: 'This notice explains what personal data NovaBYTE Solutions Ltd collects through this website, why, and the rights you have under the Mauritius Data Protection Act 2017.',
+    updated: 'Last updated: December 2026',
+    blocks: [
+      ['Who is responsible', `${site.legalName}, based in Mauritius, is the controller of the personal data described here. For any question about your data, write to ${mail}.`],
+      ['What we collect', 'When you use the contact form we receive your name, email address, the message you write and, if you choose to give them, your company and phone number. If you write to us by email or WhatsApp, we receive what you send there. We do not use analytics, advertising trackers or cookies. The site stores your light or dark theme choice in your own browser; it is never sent to us.'],
+      ['Why we use it', 'Only to reply to your enquiry, prepare a scope and quote you asked for, and keep a record of our conversation. The legal basis is your request and the steps you ask us to take before a possible contract. We never sell your data or use it for unrelated marketing.'],
+      ['Who else handles it', 'The form is protected against spam by Cloudflare Turnstile and the message is delivered to us by an email delivery service. These providers process the data only to deliver this service and may do so outside Mauritius, with safeguards in place as the Data Protection Act requires.'],
+      ['How long we keep it', 'We keep enquiry details for as long as the conversation is active and for a reasonable period afterwards. If you become a client, we keep what the contract and the law require. You can ask us to delete your enquiry at any time.'],
+      ['Your rights', `Under the Data Protection Act 2017 you can ask to see the personal data we hold about you, have it corrected or erased, and object to its use. Write to ${mail} and we will reply within one month. You can also complain to the Data Protection Office of Mauritius.`],
+    ],
+  },
+  fr: {
+    title: 'Politique de confidentialité | NovaBYTE',
+    description: 'Comment NovaBYTE Solutions Ltd collecte et utilise les données personnelles reçues par ce site, conformément au Data Protection Act 2017 de Maurice.',
+    h1: 'Politique de confidentialité',
+    answer: 'Cette page explique quelles données personnelles NovaBYTE Solutions Ltd collecte par ce site, dans quel but, et les droits que vous donne le Data Protection Act 2017 de Maurice.',
+    updated: 'Dernière mise à jour : décembre 2026',
+    blocks: [
+      ['Responsable du traitement', `${site.legalName}, basée à Maurice, est responsable des données personnelles décrites ici. Pour toute question sur vos données, écrivez à ${mail}.`],
+      ['Données collectées', 'Lorsque vous utilisez le formulaire de contact, nous recevons votre nom, votre adresse e-mail, votre message et, si vous les indiquez, votre entreprise et votre numéro de téléphone. Si vous nous écrivez par e-mail ou WhatsApp, nous recevons ce que vous y envoyez. Nous n’utilisons ni outil de mesure d’audience, ni traceur publicitaire, ni cookie. Le site enregistre votre choix de thème clair ou sombre dans votre propre navigateur ; il ne nous est jamais transmis.'],
+      ['Utilisation', 'Uniquement pour répondre à votre demande, préparer le cahier des charges et le devis que vous avez demandés, et garder une trace de nos échanges. La base légale est votre demande et les démarches que vous nous demandez avant un éventuel contrat. Nous ne vendons jamais vos données et ne les utilisons pas à d’autres fins commerciales.'],
+      ['Prestataires', 'Le formulaire est protégé contre le spam par Cloudflare Turnstile et le message nous est remis par un service d’envoi d’e-mails. Ces prestataires ne traitent les données que pour fournir ce service et peuvent le faire hors de Maurice, avec les garanties prévues par le Data Protection Act.'],
+      ['Durée de conservation', 'Nous conservons les informations de votre demande tant que l’échange est en cours, puis pendant une durée raisonnable. Si vous devenez client, nous conservons ce que le contrat et la loi exigent. Vous pouvez nous demander à tout moment de supprimer votre demande.'],
+      ['Vos droits', `Le Data Protection Act 2017 vous permet de demander l’accès aux données personnelles que nous détenons sur vous, leur rectification ou leur effacement, et de vous opposer à leur utilisation. Écrivez à ${mail} : nous répondons dans un délai d’un mois. Vous pouvez aussi saisir le Data Protection Office de Maurice.`],
+    ],
+  },
+}[lang];
+const trail = [{ name: t.home, path: '/' }, { name: copy.h1, path }];
+---
+<Base lang={lang} title={copy.title} description={copy.description} path={path} jsonLd={[organization, webPage(lang, { path, name: copy.title, description: copy.description }), breadcrumbs(lang, trail)]}>
+  <PageHead lang={lang} trail={trail} h1={copy.h1} answer={copy.answer} />
+  <section class="section prose-wrap" aria-label={copy.h1}>
+    <div class="prose">
+      {copy.blocks.map(([h, p]) => <><h2>{h}</h2><p set:html={p} /></>)}
+      <p class="prose__meta">{copy.updated}</p>
+    </div>
+  </section>
+  <Cta lang={lang} />
+</Base>

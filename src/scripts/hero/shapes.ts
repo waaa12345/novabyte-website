@@ -1,5 +1,4 @@
-// Five pieces of software drawn as point clouds: a phone, a browser window, a dashboard, a server
-// stack and an AI chat. Each shape is a weighted list of samplers (edges dense, faces sparse) and
+// Four pieces of software drawn as point clouds: a phone, a browser window, a dashboard and an AI chat. Each shape is a weighted list of samplers (edges dense, faces sparse) and
 // every shape gets the same number of points, so particle i can travel from one shape to the next.
 // The fourth value of each point is 1 for the few accent particles (the logo's orange).
 
@@ -63,12 +62,6 @@ const boxEdges = (cx: number, cy: number, cz: number, w: number, h: number, d: n
   const L = w + h + d, r = rnd() * L, s1 = rnd() < 0.5 ? -1 : 1, s2 = rnd() < 0.5 ? -1 : 1, t = rnd() - 0.5;
   const p: V3 = r < w ? [t * w, (s1 * h) / 2, (s2 * d) / 2] : r < w + h ? [(s1 * w) / 2, t * h, (s2 * d) / 2] : [(s1 * w) / 2, (s2 * h) / 2, t * d];
   return [cx + p[0] + jit(), cy + p[1] + jit(), cz + p[2] + jit(), 0];
-};
-
-const boxFaces = (cx: number, cy: number, cz: number, w: number, h: number, d: number): Gen => () => {
-  const ax = h * d, ay = w * d, az = w * h, r = rnd() * (ax + ay + az), s = rnd() < 0.5 ? -1 : 1, u = rnd() - 0.5, v = rnd() - 0.5;
-  const p: V3 = r < ax ? [(s * w) / 2, u * h, v * d] : r < ax + ay ? [u * w, (s * h) / 2, v * d] : [u * w, v * h, (s * d) / 2];
-  return [cx + p[0], cy + p[1], cz + p[2], 0];
 };
 
 // ---------------------------------------------------------------- the five shapes
@@ -150,19 +143,6 @@ function dashboard(): Part[] {
   return parts;
 }
 
-function server(): Part[] {
-  const w = 2.5, h = 0.46, d = 1.7, gap = 0.12, f = d / 2;
-  const parts: Part[] = [];
-  for (let i = 0; i < 4; i++) {
-    const y = -1.1 + h / 2 + i * (h + gap);
-    parts.push([5, boxEdges(0, y, 0, w, h, d)], [2, boxFaces(0, y, 0, w, h, d)]);
-    for (let k = 0; k < 3; k++) parts.push([0.32, outline(-1.0 + k * 0.38, y, f + 0.005, 0.3, 0.22, 0.03)]);
-    for (let k = 0; k < 6; k++) parts.push([0.12, seg([0.25 + k * 0.1, y - 0.12, f + 0.005], [0.25 + k * 0.1, y + 0.12, f + 0.005])]);
-    parts.push([0.22, accent(dot(1.08, y + 0.06, f + 0.01, 0.03))], [0.14, dot(1.08, y - 0.06, f + 0.01, 0.03)]);
-  }
-  return parts;
-}
-
 function chat(): Part[] {
   const f = 0.15, d = 0.3, cx = -0.25, cy = 0.35;
   const parts: Part[] = [
@@ -189,7 +169,7 @@ function chat(): Part[] {
   return parts;
 }
 
-export const SHAPES = [phone, browser, dashboard, server, chat];
+export const SHAPES = [phone, browser, dashboard, chat];
 
 /** n points drawn from a shape's parts, sorted so neighbouring indices sit near each other. */
 export function sample(parts: Part[], n: number): Float32Array {

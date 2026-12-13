@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Categories from '../Categories.astro';
+import Faq from '../Faq.astro';
+import Cta from '../Cta.astro';
+import { site } from '../../data/site';
+import { hub } from '../../data/services';
+import { content } from '../../data/content';
+import { ui, href, type Lang } from '../../i18n';
+import { organization, professionalService, faqPage, breadcrumbs, webPage } from '../../data/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const h = hub(lang);
+const path = '/services/';
+const trail = [{ name: t.home, path: '/' }, { name: t.nav[0].label, path }];
+---
+<Base
+  lang={lang}
+  title={`${h.title} | NovaBYTE`}
+  description={h.description}
+  path={path}
+  jsonLd={[organization, professionalService(lang), webPage(lang, { path, name: h.title, description: h.description, type: 'CollectionPage' }), faqPage(lang, h.faq), breadcrumbs(lang, trail)]}
+>
+  <PageHead lang={lang} trail={trail} h1={h.h1} answer={h.answer} shape="cycle">
+    <Fragment slot="actions">
+      <a class="btn btn--primary magnetic" href={href(lang, '/contact/')}>{t.start}</a>
+      <a class="btn btn--ghost magnetic" href={site.whatsapp} rel="noopener">{t.whatsapp}</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="section build" aria-labelledby="build-h">
+    <div class="sec-head">
+      <h2 id="build-h" class="h2" data-assemble>{content[lang].build.h2}</h2>
+      <p class="lead">{content[lang].build.lead}</p>
+    </div>
+    <Categories lang={lang} />
+  </section>
+
+  <Faq items={h.faq} title={t.faq} />
+  <Cta lang={lang} />
+</Base>

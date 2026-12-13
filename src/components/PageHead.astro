@@ -1,13 +1,14 @@
 ---
 import Crumbs from './Crumbs.astro';
-interface Props { trail: { name: string; path: string }[]; h1: string; answer: string; shape?: number | 'cycle' }
-const { trail, h1, answer, shape } = Astro.props;
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; trail: { name: string; path: string }[]; h1: string; answer: string; shape?: number | 'cycle' }
+const { lang, trail, h1, answer, shape } = Astro.props;
 ---
 <section class:list={['phead', { 'phead--stage': shape !== undefined }]} aria-labelledby="page-h">
-  <Crumbs trail={trail} />
+  <Crumbs lang={lang} trail={trail} />
   <div class="phead__grid">
     <div class="phead__copy">
-      <h1 id="page-h" class="phead__title" data-split>{h1}</h1>
+      <h1 id="page-h" class="phead__title" data-lines>{h1}</h1>
       <p class="phead__answer">{answer}</p>
       <div class="phead__actions"><slot name="actions" /></div>
     </div>

@@ -1,12 +1,16 @@
-// Content for the services hub and the four service pages. Each page opens with a short answer an AI
-// engine can quote as it stands, then examples, then the questions clients actually ask.
+// Content for the services hub and the four service pages, in English and French. Each page opens with
+// a short answer an AI engine can quote as it stands, then examples, then the questions clients ask.
 // Nothing here invents a client, a price, a figure or a guarantee.
+import type { Lang } from '../i18n';
 
 export type Faq = { q: string; a: string };
 export type Service = {
   slug: string;
   name: string;
-  shape: number; // which particle shape the page shows: 0 phone, 1 browser, 2 dashboard, 3 servers, 4 chat
+  shape: number; // which particle shape the page shows: 0 phone, 1 browser, 2 dashboard, 3 chat
+  more: string;
+  examplesTitle: string;
+  faqTitle: string;
   title: string;
   description: string;
   h1: string;
@@ -16,11 +20,14 @@ export type Service = {
   faq: Faq[];
 };
 
-export const services: Service[] = [
+const servicesEn: Service[] = [
   {
     slug: 'apps',
     name: 'Apps',
     shape: 0,
+    more: 'More on apps',
+    examplesTitle: 'Apps we build',
+    faqTitle: 'Questions about apps',
     title: 'Mobile app development in Mauritius',
     description: 'Custom iOS, Android and web apps for businesses in Mauritius and worldwide: customer apps, driver apps and portals, built under your brand.',
     h1: 'Mobile and web apps, built for your business',
@@ -44,6 +51,9 @@ export const services: Service[] = [
     slug: 'business-systems',
     name: 'Business systems',
     shape: 2,
+    more: 'More on business systems',
+    examplesTitle: 'Systems we build',
+    faqTitle: 'Questions about business systems',
     title: 'Custom ERP and business systems in Mauritius',
     description: 'Custom ERP and business systems: stock, purchasing, accounting, payroll, CRM and dashboards, built around how your company works. Mauritius-based.',
     h1: 'ERP and business systems, shaped to your company',
@@ -68,7 +78,10 @@ export const services: Service[] = [
   {
     slug: 'ai-automation',
     name: 'AI & automation',
-    shape: 4,
+    shape: 3,
+    more: 'More on AI and automation',
+    examplesTitle: 'Work AI can take off your team',
+    faqTitle: 'Questions about AI and automation',
     title: 'AI agents and automation in Mauritius',
     description: 'AI assistants, agents and automation for businesses: WhatsApp and email bots, document reading and integrations. Built in Mauritius for clients worldwide.',
     h1: 'AI agents and automation for your business',
@@ -92,6 +105,9 @@ export const services: Service[] = [
     slug: 'web',
     name: 'Web',
     shape: 1,
+    more: 'More on websites',
+    examplesTitle: 'Sites we build',
+    faqTitle: 'Questions about websites',
     title: 'Web development and online shops in Mauritius',
     description: 'Websites, online shops and client portals for businesses in Mauritius and worldwide: fast, search-friendly and connected to your systems.',
     h1: 'Websites, online shops and portals',
@@ -113,7 +129,7 @@ export const services: Service[] = [
   },
 ];
 
-export const hub = {
+const hubEn = {
   title: 'Custom software development company in Mauritius',
   description: 'NovaBYTE builds custom software for businesses worldwide: web and mobile apps, ERP, AI agents and automation, integrations, online shops and websites.',
   h1: 'Custom software development',
@@ -123,6 +139,132 @@ export const hub = {
     { q: 'How much does custom software cost?', a: 'The cost of custom software depends on what it has to do and how many systems it connects to. After a first conversation about how your business works, NovaBYTE sends a written scope and a quote, so the price is clear before work starts.' },
     { q: 'How long does a project take?', a: 'Project length depends on the size of the system. Smaller tools can be ready soon after the scope is agreed, while larger systems are delivered in stages, so your team uses the first parts while NovaBYTE builds the rest.' },
     { q: 'Do you work with companies outside Mauritius?', a: 'Yes. NovaBYTE is based in Mauritius and works with businesses worldwide. Projects run remotely, with working software to try at the end of every round.' },
-    { q: 'What happens after launch?', a: 'NovaBYTE stays on after launch. Questions and change requests go to support@novabyte.mu and reach the people who built your system, so nothing has to be explained twice.' },
+    { q: 'What happens after launch?', a: 'NovaBYTE stays on after launch. Questions and change requests go to support@novabyte.mu and reach the team that built your system, so nothing has to be explained twice.' },
   ] as Faq[],
 };
+
+const servicesFr: Service[] = [
+  {
+    slug: 'apps',
+    name: 'Applications',
+    shape: 0,
+    more: 'Découvrir les applications',
+    examplesTitle: 'Les applications que nous développons',
+    faqTitle: 'Questions sur les applications',
+    title: 'Développement d’applications mobiles à Maurice',
+    description: 'Applications iOS, Android et web sur mesure pour les entreprises à Maurice et à l’international : clients, livreurs, portails, sous votre marque.',
+    h1: 'Applications mobiles et web, pensées pour votre entreprise',
+    answer: 'NovaBYTE est une société mauricienne qui développe des applications iOS, Android et web sur mesure pour les entreprises du monde entier. Chaque application est conçue autour de la façon dont vos clients et vos équipes travaillent réellement, écrite de zéro et publiée sous votre propre marque.',
+    examplesIntro: 'Des applications pour ceux qui sont sur le terrain autant que pour ceux qui sont au bureau.',
+    examples: [
+      { name: 'Applications clients', text: 'Commande, réservation, fidélité et compte client : l’application que vos clients gardent sur leur téléphone.' },
+      { name: 'Applications livreurs et terrain', text: 'Tournées, livraisons, interventions et signatures pour les livreurs, techniciens et commerciaux en déplacement.' },
+      { name: 'Applications web et portails', text: 'Des outils que vos clients, fournisseurs ou équipes ouvrent dans un navigateur, avec leur propre accès.' },
+      { name: 'Applications reliées à vos systèmes', text: 'Commandes, stock, paiements et factures circulent entre l’application et les logiciels que vous utilisez déjà.' },
+    ],
+    faq: [
+      { q: 'Développez-vous pour iPhone et pour Android ?', a: 'Oui. NovaBYTE développe des applications pour iPhone, Android et le web. Selon ce que l’application doit faire, nous recommandons une base de code commune aux deux téléphones, plus économique à maintenir, ou des applications natives distinctes quand il faut exploiter toute la puissance de chaque appareil.' },
+      { q: 'L’application portera-t-elle notre marque ?', a: 'Oui. Toutes les applications NovaBYTE sont en marque blanche : elles portent le nom, le logo et les couleurs de votre entreprise et sont publiées à votre nom. Vos clients ne voient que votre marque.' },
+      { q: 'L’application peut-elle fonctionner avec nos systèmes actuels ?', a: 'Oui. NovaBYTE relie ses applications aux logiciels déjà en place, comme la comptabilité, le stock, les réservations ou les paiements, pour que les commandes et les données circulent dans les deux sens sans ressaisie. Si le système derrière l’application n’existe pas, nous le développons en même temps.' },
+      { q: 'Combien coûte une application sur mesure ?', a: 'Le prix dépend de ce que l’application doit faire : le nombre d’écrans, les systèmes à relier et les supports visés, téléphones, web ou les deux. Après un premier échange sur votre activité, NovaBYTE vous envoie un cahier des charges et un devis écrits.' },
+      { q: 'Travaillez-vous pour des entreprises hors de Maurice ?', a: 'Oui. NovaBYTE est basée à Maurice et développe des applications pour des entreprises du monde entier. Les projets se déroulent à distance, avec une version de l’application à tester à la fin de chaque cycle.' },
+    ],
+  },
+  {
+    slug: 'business-systems',
+    name: 'Logiciels de gestion',
+    shape: 2,
+    more: 'Découvrir les logiciels de gestion',
+    examplesTitle: 'Les systèmes que nous développons',
+    faqTitle: 'Questions sur les logiciels de gestion',
+    title: 'ERP et logiciels de gestion sur mesure à Maurice',
+    description: 'ERP et logiciels de gestion sur mesure : stock, achats, comptabilité, paie, CRM et tableaux de bord, adaptés à votre fonctionnement. Basés à Maurice.',
+    h1: 'ERP et logiciels de gestion, à la mesure de votre entreprise',
+    answer: 'NovaBYTE développe des ERP et des logiciels de gestion sur mesure pour les entreprises à Maurice et à l’étranger : stock, achats, ventes, comptabilité, paie et les rapports qui relient le tout. Chaque système est écrit de zéro autour de la façon dont votre entreprise fonctionne déjà, au lieu d’imposer un progiciel à votre équipe.',
+    examplesIntro: 'Le logiciel sur lequel tourne votre entreprise, un module à la fois ou l’ensemble.',
+    examples: [
+      { name: 'ERP', text: 'Ventes, achats, stock et finances dans un même système, avec vos circuits de validation et vos rapports habituels.' },
+      { name: 'Stock et achats', text: 'Un stock qui se met à jour avec les commandes et les livraisons, avec seuils de réapprovisionnement et bons de commande.' },
+      { name: 'Comptabilité et paie', text: 'Grands livres, factures, relevés et bulletins de paie calculés selon vos propres règles.' },
+      { name: 'CRM et outils commerciaux', text: 'Clients, devis et relances au même endroit, dans un outil que votre équipe commerciale utilise vraiment.' },
+      { name: 'Gestion d’écoles et de crèches', text: 'Inscriptions, frais de scolarité, présences et messages aux parents.' },
+      { name: 'Outils internes et tableaux de bord', text: 'Les petits outils et les rapports en direct qui remplacent le tableur auquel plus personne ne fait confiance.' },
+    ],
+    faq: [
+      { q: 'Pourquoi un ERP sur mesure plutôt qu’un progiciel ?', a: 'Un ERP du marché demande à votre équipe de changer sa façon de travailler pour s’adapter au logiciel. Un ERP sur mesure de NovaBYTE suit le fonctionnement réel de votre entreprise : il ne contient que les modules utiles, vos circuits de validation et les rapports que vous lisez vraiment.' },
+      { q: 'Pouvez-vous reprendre nos données depuis Excel ou un ancien système ?', a: 'Oui. La reprise des données existantes, depuis des tableurs ou un ancien logiciel, fait partie de chaque lancement NovaBYTE : votre équipe démarre avec ses clients, ses produits, ses niveaux de stock et son historique déjà en place.' },
+      { q: 'Peut-on commencer par un module et en ajouter ensuite ?', a: 'Oui. Beaucoup de systèmes NovaBYTE commencent par la partie qui fait perdre le plus de temps, comme le stock ou la facturation, puis s’étendent module par module. Chaque nouveau module se connecte à ceux déjà en service.' },
+      { q: 'La paie peut-elle suivre nos propres règles ?', a: 'Oui. La paie d’un système NovaBYTE calcule salaires, retenues et bulletins à partir des règles et des modèles de bulletin que votre entreprise utilise déjà, au lieu de les plier aux réglages d’un logiciel générique.' },
+      { q: 'Le système portera-t-il notre marque ?', a: 'Oui. Chaque logiciel de gestion développé par NovaBYTE est en marque blanche, avec le nom, le logo et les couleurs de votre entreprise : vos équipes, clients et fournisseurs voient votre marque sur chaque écran, e-mail et document.' },
+    ],
+  },
+  {
+    slug: 'ai-automation',
+    name: 'IA et automatisation',
+    shape: 3,
+    more: 'Découvrir l’IA et l’automatisation',
+    examplesTitle: 'Ce que l’IA peut prendre en charge',
+    faqTitle: 'Questions sur l’IA et l’automatisation',
+    title: 'Agents IA et automatisation à Maurice',
+    description: 'Assistants IA, agents et automatisations pour les entreprises : bots WhatsApp et e-mail, lecture de documents, intégrations. Développés à Maurice.',
+    h1: 'Agents IA et automatisation pour votre entreprise',
+    answer: 'NovaBYTE développe des assistants IA, des agents et des automatisations qui déchargent vos équipes des tâches répétitives : répondre aux clients sur WhatsApp, lire les factures et les documents, faire circuler les données entre vos outils. Chaque solution est conçue pour une entreprise et reliée à ses propres systèmes, depuis Maurice pour des clients du monde entier.',
+    examplesIntro: 'Tout ce qui est saisi, copié ou vérifié à la main est en général le bon point de départ.',
+    examples: [
+      { name: 'Assistants et agents IA', text: 'Des assistants qui répondent à partir de vos propres documents et données, et des agents qui accomplissent des tâches dans vos systèmes.' },
+      { name: 'Bots WhatsApp et e-mail', text: 'Commandes, réservations et questions courantes traitées sur les canaux que vos clients utilisent déjà.' },
+      { name: 'Lecture de factures et de documents', text: 'Factures, formulaires et relevés lus et saisis dans votre système, prêts à être vérifiés par une personne.' },
+      { name: 'Automatisation et intégrations', text: 'Des données qui circulent entre votre comptabilité, votre stock, votre CRM et votre messagerie sans ressaisie.' },
+    ],
+    faq: [
+      { q: 'Que peut faire un assistant IA pour une petite entreprise ?', a: 'Un assistant IA peut répondre aux questions fréquentes des clients, prendre des commandes ou des rendez-vous, lire des documents et préparer des données pour validation. NovaBYTE commence par les tâches qui prennent le plus de temps à votre équipe chaque semaine et les automatise en premier.' },
+      { q: 'Nos données restent-elles confidentielles ?', a: 'Avant tout développement, NovaBYTE convient avec vous de l’endroit où vos données sont stockées, des services d’IA autorisés à les traiter et de ce que l’assistant a le droit de voir. Les règles sont claires dès le départ.' },
+      { q: 'L’assistant peut-il fonctionner sur WhatsApp ?', a: 'Oui. NovaBYTE développe des assistants et des bots de commande sur la plateforme professionnelle de WhatsApp. Ils sont reliés à vos systèmes : une commande passée dans une conversation arrive dans votre liste de commandes, votre stock et vos factures sans ressaisie.' },
+      { q: 'Que se passe-t-il quand l’IA n’est pas sûre ?', a: 'Les assistants IA de NovaBYTE peuvent passer la main à une personne lorsqu’ils ont un doute, et ils gardent une trace de ce qu’ils ont fait : votre équipe peut vérifier chaque réponse et chaque action.' },
+      { q: 'Pouvez-vous relier les outils que nous utilisons déjà ?', a: 'Oui. Relier les logiciels déjà en place, comme la comptabilité, le stock, le CRM et la messagerie, est souvent le gain le plus rapide. NovaBYTE les connecte pour que les données circulent seules au lieu d’être recopiées à la main.' },
+    ],
+  },
+  {
+    slug: 'web',
+    name: 'Web',
+    shape: 1,
+    more: 'Découvrir nos sites web',
+    examplesTitle: 'Les sites que nous développons',
+    faqTitle: 'Questions sur les sites web',
+    title: 'Création de sites web et boutiques en ligne à Maurice',
+    description: 'Sites web, boutiques en ligne et portails clients pour les entreprises à Maurice et à l’international : rapides, bien référencés, reliés à vos systèmes.',
+    h1: 'Sites web, boutiques en ligne et portails',
+    answer: 'NovaBYTE conçoit et développe des sites web, des boutiques en ligne et des portails clients pour les entreprises à Maurice et dans le monde. Chaque site est construit de zéro, rapide et bien référencé, et peut se relier aux systèmes qui le font tourner : stock, réservations ou comptabilité.',
+    examplesIntro: 'Des sites qui travaillent pour l’entreprise qui les porte.',
+    examples: [
+      { name: 'Sites d’entreprise', text: 'Des sites clairs et rapides qui expliquent ce que vous faites et qui facilitent la prise de contact.' },
+      { name: 'E-commerce', text: 'Des boutiques en ligne dont le stock, les prix et les commandes restent synchronisés avec votre système.' },
+      { name: 'Portails clients et fournisseurs', text: 'Des accès où vos clients consultent commandes et factures, ou vos fournisseurs confirment leurs livraisons.' },
+      { name: 'Outils de devis et de réservation', text: 'Des formulaires qui calculent un prix ou un créneau et l’envoient directement à votre équipe.' },
+    ],
+    faq: [
+      { q: 'Utilisez-vous des modèles ?', a: 'Non. Chaque site NovaBYTE est conçu et codé pour une entreprise, à partir de son contenu et de ses objectifs, et non adapté d’un modèle utilisé par beaucoup d’autres sites.' },
+      { q: 'Pourrons-nous modifier le contenu nous-mêmes ?', a: 'Oui, là où vous en avez besoin. NovaBYTE ajoute un éditeur simple pour les pages, produits ou articles que votre équipe modifie souvent, et garde le reste du site figé pour préserver son design et sa vitesse.' },
+      { q: 'Une boutique en ligne peut-elle se relier à notre stock ?', a: 'Oui. Une boutique développée par NovaBYTE peut lire les niveaux de stock et les prix dans votre propre système et y renvoyer les commandes : la boutique et l’entrepôt sont toujours d’accord.' },
+      { q: 'Le site sera-t-il trouvé sur Google et par les IA ?', a: 'Chaque site NovaBYTE est construit avec du vrai texte HTML, un chargement rapide, des données structurées et un plan du site, pour que les moteurs comme Google et les assistants IA comme ChatGPT ou Perplexity puissent le lire et le citer.' },
+      { q: 'Créez-vous des sites pour des entreprises hors de Maurice ?', a: 'Oui. NovaBYTE est basée à Maurice et crée des sites, des boutiques en ligne et des portails pour des entreprises du monde entier, en travaillant à distance.' },
+    ],
+  },
+];
+
+const hubFr: typeof hubEn = {
+  title: 'Société de développement de logiciels sur mesure à Maurice',
+  description: 'NovaBYTE développe des logiciels sur mesure pour les entreprises : applications web et mobiles, ERP, agents IA, intégrations, boutiques en ligne et sites.',
+  h1: 'Développement de logiciels sur mesure',
+  answer: 'NovaBYTE est une société mauricienne qui développe des logiciels sur mesure pour les entreprises du monde entier : applications web et mobiles, ERP et logiciels de gestion, agents IA et automatisation, intégrations, boutiques en ligne et sites web. Tout est écrit de zéro autour de votre fonctionnement et livré sous votre propre marque.',
+  faq: [
+    { q: 'Quels types de logiciels NovaBYTE développe-t-elle ?', a: 'NovaBYTE développe tous les logiciels dont une entreprise a besoin : applications mobiles et web, ERP et logiciels de gestion internes, tableaux de bord, agents IA et automatisation, intégrations entre outils existants, boutiques en ligne et sites web. Chaque projet est écrit de zéro autour du fonctionnement de l’entreprise.' },
+    { q: 'Combien coûte un logiciel sur mesure ?', a: 'Le prix dépend de ce que le logiciel doit faire et du nombre de systèmes à relier. Après un premier échange sur votre fonctionnement, NovaBYTE vous envoie un cahier des charges et un devis écrits : le prix est clair avant le début des travaux.' },
+    { q: 'Combien de temps dure un projet ?', a: 'Cela dépend de la taille du système. Un petit outil peut être prêt peu après la validation du cahier des charges ; un système plus important est livré par étapes, et votre équipe utilise les premiers modules pendant que NovaBYTE développe la suite.' },
+    { q: 'Travaillez-vous avec des entreprises hors de Maurice ?', a: 'Oui. NovaBYTE est basée à Maurice et travaille avec des entreprises du monde entier. Les projets se déroulent à distance, avec un logiciel à tester à la fin de chaque cycle.' },
+    { q: 'Que se passe-t-il après la mise en ligne ?', a: 'NovaBYTE reste à vos côtés après le lancement. Questions et demandes d’évolution s’adressent à support@novabyte.mu et arrivent à l’équipe qui a développé votre système : rien n’est à réexpliquer.' },
+  ],
+};
+
+export const services = (lang: Lang) => (lang === 'fr' ? servicesFr : servicesEn);
+export const hub = (lang: Lang) => (lang === 'fr' ? hubFr : hubEn);

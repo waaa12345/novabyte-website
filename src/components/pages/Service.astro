@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Faq from '../Faq.astro';
+import Cta from '../Cta.astro';
+import { site } from '../../data/site';
+import { services, type Service } from '../../data/services';
+import { ui, href, type Lang } from '../../i18n';
+import { organization, serviceLd, faqPage, breadcrumbs, webPage } from '../../data/schema';
+
+interface Props { lang: Lang; s: Service }
+const { lang, s } = Astro.props;
+const t = ui[lang];
+const path = `/services/${s.slug}/`;
+const trail = [{ name: t.home, path: '/' }, { name: t.nav[0].label, path: '/services/' }, { name: s.name, path }];
+const others = services(lang).filter((o) => o.slug !== s.slug);
+const arrow = '<svg class="arw" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const notListed = lang === 'fr' ? 'Ce que vous cherchez n’y figure pas ? Demandez-nous : la liste n’est jamais complète.' : 'If what you need is not here, ask: the list is never complete.';
+---
+<Base
+  lang={lang}
+  title={`${s.title} | NovaBYTE`}
+  description={s.description}
+  path={path}
+  jsonLd={[organization, webPage(lang, { path, name: s.title, description: s.description }), serviceLd(lang, s), faqPage(lang, s.faq), breadcrumbs(lang, trail)]}
+>
+  <PageHead lang={lang} trail={trail} h1={s.h1} answer={s.answer} shape={s.shape}>
+    <Fragment slot="actions">
+      <a class="btn btn--primary magnetic" href={`${href(lang, '/contact/')}?type=${s.slug}`}>{t.start}</a>
+      <a class="btn btn--ghost magnetic" href={site.whatsapp} rel="noopener">{t.whatsapp}</a>
+    </Fragment>
+  </PageHead>
+
+  <section class="section examples" aria-labelledby="ex-h">
+    <div class="sec-head">
+      <h2 id="ex-h" class="h2" data-assemble>{s.examplesTitle}</h2>
+      <p class="lead">{s.examplesIntro} {notListed}</p>
+    </div>
+    <div class="examples__grid">
+      {s.examples.map((e) => <article class="example"><h3>{e.name}</h3><p>{e.text}</p></article>)}
+    </div>
+  </section>
+
+  <Faq items={s.faq} title={s.faqTitle} />
+
+  <nav class="section others" aria-labelledby="others-h">
+    <h2 id="others-h" class="others__h">{t.more}</h2>
+    <ul class="others__list">
+      {others.map((o) => <li><a href={href(lang, `/services/${o.slug}/`)}>{o.name}<Fragment set:html={arrow} /></a></li>)}
+    </ul>
+  </nav>
+
+  <Cta lang={lang} />
+</Base>

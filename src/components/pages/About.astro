@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../PageHead.astro';
+import Cta from '../Cta.astro';
+import { site } from '../../data/site';
+import { ui, type Lang } from '../../i18n';
+import { organization, breadcrumbs, webPage } from '../../data/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const path = '/about/';
+const copy = {
+  en: {
+    title: 'About NovaBYTE: custom software from Mauritius',
+    description: 'NovaBYTE Solutions Ltd is a Mauritius-based company building custom apps, business systems, AI automation and websites for businesses worldwide.',
+    h1: 'About NovaBYTE',
+    answer: 'NovaBYTE Solutions Ltd is a software company based in Mauritius. We build custom software for businesses at home and abroad, from mobile apps and ERP systems to AI agents and websites, and deliver it under our clients’ own brands.',
+    h2: 'How we think about software',
+    lead: 'Four rules that hold on every project, large or small.',
+    principles: [
+      { name: 'Built from scratch', text: 'We do not resell a package with your logo on it. Each system is written for one business.' },
+      { name: 'Around how you work', text: 'We learn how your team works before we design anything, so the software fits the business and not the other way round.' },
+      { name: 'Under your brand', text: 'Everything we deliver is white-labelled: your name, your logo, your colours.' },
+      { name: 'We stay after launch', text: `Questions and changes go to ${site.email.support} and reach the team that built your system.` },
+    ],
+    facts: 'Company details',
+    rows: [['Company', site.legalName], ['Based in', 'Mauritius'], ['Works with', 'Businesses worldwide'], ['Languages', 'English and French']],
+  },
+  fr: {
+    title: 'À propos de NovaBYTE : logiciels sur mesure depuis Maurice',
+    description: 'NovaBYTE Solutions Ltd est une société mauricienne qui développe applications, logiciels de gestion, automatisations IA et sites web pour le monde entier.',
+    h1: 'À propos de NovaBYTE',
+    answer: 'NovaBYTE Solutions Ltd est une société de développement logiciel basée à Maurice. Nous créons des logiciels sur mesure pour des entreprises à Maurice et à l’étranger, des applications mobiles et ERP aux agents IA et sites web, livrés sous la marque de nos clients.',
+    h2: 'Notre conception du logiciel',
+    lead: 'Quatre règles qui valent pour chaque projet, petit ou grand.',
+    principles: [
+      { name: 'Développé de zéro', text: 'Nous ne revendons pas un progiciel avec votre logo dessus. Chaque système est écrit pour une seule entreprise.' },
+      { name: 'Autour de votre façon de travailler', text: 'Nous apprenons comment travaille votre équipe avant de concevoir quoi que ce soit : le logiciel s’adapte à l’entreprise, pas l’inverse.' },
+      { name: 'Sous votre marque', text: 'Tout ce que nous livrons est en marque blanche : votre nom, votre logo, vos couleurs.' },
+      { name: 'Présents après le lancement', text: `Questions et évolutions s’adressent à ${site.email.support} et arrivent à l’équipe qui a développé votre système.` },
+    ],
+    facts: 'Informations sur la société',
+    rows: [['Société', site.legalName], ['Basée à', 'Maurice'], ['Clients', 'Entreprises du monde entier'], ['Langues', 'Français et anglais']],
+  },
+}[lang];
+const trail = [{ name: t.home, path: '/' }, { name: t.nav[3].label, path }];
+---
+<Base lang={lang} title={copy.title} description={copy.description} path={path} jsonLd={[organization, webPage(lang, { path, name: copy.title, description: copy.description, type: 'AboutPage' }), breadcrumbs(lang, trail)]}>
+  <PageHead lang={lang} trail={trail} h1={copy.h1} answer={copy.answer} />
+
+  <section class="section principles" aria-labelledby="pr-h">
+    <div class="sec-head">
+      <h2 id="pr-h" class="h2" data-assemble>{copy.h2}</h2>
+      <p class="lead">{copy.lead}</p>
+    </div>
+    <div class="examples__grid">
+      {copy.principles.map((p) => <article class="example"><h3>{p.name}</h3><p>{p.text}</p></article>)}
+    </div>
+    <h3 class="facts__h">{copy.facts}</h3>
+    <dl class="facts__list">
+      {copy.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      <div><dt>{lang === 'fr' ? 'Nouveaux projets' : 'New projects'}</dt><dd><a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></dd></div>
+      <div><dt>{lang === 'fr' ? 'Téléphone et WhatsApp' : 'Phone and WhatsApp'}</dt><dd><a href={`tel:${site.phone.e164}`}>{site.phone.display}</a></dd></div>
+    </dl>
+  </section>
+
+  <Cta lang={lang} />
+</Base>

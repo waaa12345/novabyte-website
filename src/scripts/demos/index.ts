@@ -3,6 +3,7 @@ import { order } from './order';
 import { stock } from './stock';
 import { inbox } from './inbox';
 import { booking } from './booking';
+import { setNumbers, langOf } from './util';
 
 const MOUNT: Record<string, (el: HTMLElement) => void> = { order, stock, inbox, booking };
 
@@ -17,6 +18,7 @@ if (host) {
     const id = app?.dataset.demo;
     if (!app || !id || started.has(id)) return;
     started.add(id);
+    setNumbers(langOf(app));
     MOUNT[id]?.(app);
   };
 

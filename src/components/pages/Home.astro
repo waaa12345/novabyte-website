@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../Cta.astro';
+import Categories from '../Categories.astro';
+import { site } from '../../data/site';
+import { content } from '../../data/content';
+import { ui, href, type Lang } from '../../i18n';
+import { organization, website, professionalService, faqPage } from '../../data/schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = content[lang];
+const t = ui[lang];
+---
+<Base lang={lang} title={c.title} description={c.description} path="/" jsonLd={[organization, professionalService(lang), website(lang), faqPage(lang, c.faq)]}>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title" data-lines set:html={c.hero.h1} />
+        <p class="hero__type">
+          <span class="sr-only">{c.hero.srList}</span>
+          <span aria-hidden="true">{c.hero.your} <span class="type__word">{c.hero.groups[0][0]}</span><span class="type__caret"></span></span>
+        </p>
+        <p class="hero__lead" set:html={c.hero.lead} />
+        <div class="hero__actions">
+          <a class="btn btn--primary magnetic" href={href(lang, '/contact/')}>{t.start}</a>
+          <a class="btn btn--ghost magnetic" href={site.whatsapp} rel="noopener">{t.whatsapp}</a>
+        </div>
+      </div>
+      <div class="hero__stage" aria-hidden="true"></div>
+      <p class="hero__meta">{c.hero.meta}</p>
+      <div class="hero__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+    </div>
+    <script type="application/json" id="hero-words" set:html={JSON.stringify({ groups: c.hero.groups })} />
+  </section>
+
+  <section class="section build" id="build" aria-labelledby="build-h">
+    <div class="sec-head">
+      <h2 id="build-h" class="h2" data-assemble>{c.build.h2}</h2>
+      <p class="lead">{c.build.lead}</p>
+    </div>
+    <Categories lang={lang} />
+  </section>
+
+  <section class="section work" id="demos" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h" class="h2" data-assemble>{c.demos.h2}</h2>
+      <p class="lead">{c.demos.lead}</p>
+    </div>
+    <div class="demos" data-demos>
+      <div class="demos__tabs" role="tablist" aria-label={c.demos.label}>
+        {c.demos.items.map((d, i) => (
+          <button class="demos__tab" type="button" role="tab" id={`tab-${d.id}`} aria-controls={`panel-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <small>{d.kind}</small>{d.name}
+          </button>
+        ))}
+      </div>
+      {c.demos.items.map((d, i) => (
+        <div class="demo" role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden={i !== 0}>
+          <div class="demo__text">
+            <h3>{d.title}</h3>
+            <p>{d.text}</p>
+            <ol class="demo__try">{d.try.map((x) => <li>{x}</li>)}</ol>
+            <p class="demo__real">{d.real}</p>
+            <a class="inline-link" href={href(lang, `/services/${d.slug}/`)}>{d.more}</a>
+          </div>
+          <div class="demo__stage" data-edge>
+            <div class="demo__app" data-demo={d.id} data-lang={lang}>
+              <noscript><p class="demo__off">{c.demos.noscript}</p></noscript>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section process" id="process" aria-labelledby="process-h">
+    <div class="sec-head">
+      <h2 id="process-h" class="h2" data-assemble>{c.process.h2}</h2>
+      <p class="lead">{c.process.lead}</p>
+    </div>
+    <ol class="steps" data-steps tabindex="0" aria-label={c.process.h2}>
+      {c.process.steps.map((s, i) => (
+        <li class="step"><span class="step__n">{String(i + 1).padStart(2, '0')}</span><h3>{s.name}</h3><p>{s.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <Cta lang={lang}>
+    <div class="cta__faq" id="faq">
+      <h3 class="cta__faq-h">{t.faq}</h3>
+      <div class="faq__list">
+        {c.faq.map((f) => (
+          <details class="faq__item">
+            <summary><h4>{f.q}</h4><span class="faq__icon" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Cta>
+</Base>
+
+<script>
+  import '../../scripts/hero/index';
+  import '../../scripts/demos/index';
+</script>

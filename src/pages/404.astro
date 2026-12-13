@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
 ---
-<Base title="Page not found | NovaBYTE" description="This page does not exist. Find custom software services, how we work, or contact NovaBYTE." path="/404/" noindex>
+<Base lang="en" title="Page not found | NovaBYTE" description="This page does not exist. Find custom software services, demos or contact NovaBYTE." path="/" noindex>
   <section class="phead notfound" aria-labelledby="page-h">
     <h1 id="page-h" class="phead__title">This page does not exist.</h1>
-    <p class="phead__answer">The link may be old or mistyped. These are the pages most people look for.</p>
+    <p class="phead__answer">The link may be old or mistyped. <span lang="fr">Cette page n’existe pas.</span></p>
     <ul class="others__list">
       <li><a href="/">Home</a></li>
       <li><a href="/services/">What we build</a></li>
       <li><a href="/contact/">Start a project</a></li>
-      <li><a href={`mailto:${site.email.sales}`}>{site.email.sales}</a></li>
+      <li><a href="/fr/" lang="fr">Version française</a></li>
     </ul>
   </section>
 </Base>

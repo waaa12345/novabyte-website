@@ -7,8 +7,8 @@ shots/
 
 # Local only: briefs, archived v1, tooling and audit output
 CLAUDE.md
-PROMPT.md
-PROMPT-v2.md
+IMPROVEMENTS.md
+PROMPT*.md
 _v1/
 .claude/
 .taste-skill/

@@ -1,17 +1,26 @@
 ---
+// The same short contact block closes every page, and ends with the particles forming the NovaBYTE mark.
 import { site } from '../data/site';
-interface Props { title?: string; headingLevel?: 'h1' | 'h2' }
-const { title = 'Tell us what your business needs.', headingLevel = 'h2' } = Astro.props;
-const H = headingLevel;
-const arrow = '<svg class="arw" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+import { ui, href, type Lang } from '../i18n';
+interface Props { lang: Lang; onContact?: boolean }
+const { lang, onContact = false } = Astro.props;
+const t = ui[lang];
 ---
-<section class="section contact" id="contact" aria-labelledby="contact-h">
-  <H id="contact-h" class="h2 h2--xl" data-split>{title}</H>
-  <p class="lead">A few lines on how your business works today is enough to start. You will talk to the people who would build it.</p>
-  <ul class="contact__rows">
-    <li><span>Email</span><a class="big-link" href={`mailto:${site.email.sales}`}>{site.email.sales}<Fragment set:html={arrow} /></a></li>
-    <li><span>Phone</span><a class="big-link" href={`tel:${site.phone.e164}`}>{site.phone.display}<Fragment set:html={arrow} /></a></li>
-    <li><span>WhatsApp</span><a class="big-link" href={site.whatsapp} rel="noopener">Message us<Fragment set:html={arrow} /></a></li>
-  </ul>
+<section class="section cta" id="contact" aria-labelledby="contact-h">
   <slot />
+  <div class="cta__in">
+    <div class="cta__copy">
+      <h2 id="contact-h" class="h2 h2--xl" data-assemble>{t.cta.title}</h2>
+      <p class="lead">{t.cta.text}</p>
+      <div class="cta__actions">
+        {!onContact && <a class="btn btn--primary magnetic" href={href(lang, '/contact/')}>{t.start}</a>}
+        <a class:list={['btn magnetic', onContact ? 'btn--primary' : 'btn--ghost']} href={site.whatsapp} rel="noopener">{t.whatsapp}</a>
+      </div>
+      <p class="cta__direct">
+        <a href={`mailto:${site.email.sales}`}>{site.email.sales}</a>
+        <a href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
+      </p>
+    </div>
+    <div class="cta__mark" data-mark aria-hidden="true"></div>
+  </div>
 </section>

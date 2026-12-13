@@ -1,0 +1,9 @@
+---
+import P from '../../../components/pages/Service.astro';
+import { services, type Service } from '../../../data/services';
+export function getStaticPaths() {
+  return services('fr').map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+---
+<P lang="fr" s={s} />

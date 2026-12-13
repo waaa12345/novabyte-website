@@ -1,5 +1,10 @@
 // Shared helpers for the working demos on the home page. Everything runs in the browser on sample data.
-export const rs = (n: number) => 'Rs ' + Math.round(n).toLocaleString('en-US');
+export type Lang = 'en' | 'fr';
+export const langOf = (el: HTMLElement): Lang => (el.dataset.lang === 'fr' ? 'fr' : 'en');
+let numLocale = 'en-US';
+/** Rupees, written the way each language writes them: "Rs 1,200" or "Rs 1 200". */
+export const rs = (n: number) => 'Rs\u00a0' + Math.round(n).toLocaleString(numLocale);
+export const setNumbers = (lang: Lang) => { numLocale = lang === 'fr' ? 'fr-FR' : 'en-US'; };
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]);
